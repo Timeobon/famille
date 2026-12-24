@@ -1,0 +1,154 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: antiquewhite;
+    overflow: hidden;
+    display: flex; /* Active Flexbox sur toute la page */
+    flex-direction: column; /* Empile <nav> en haut et <main> juste en dessous */
+    height: 100vh; /* La page prend exactement toute la hauteur de l'écran */
+}
+
+nav {
+    background-color: rgb(255, 255, 255);
+    border: none;
+    width: 100%;
+    height: 60px; /* Garde sa hauteur de 60px en haut */
+    flex-shrink: 0; /* Empêche la barre nav de s'écraser */
+    z-index: 1000;
+    border-radius: 10px;
+}
+
+
+.navig{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    gap: 16px;
+}
+
+.butonn{
+    border: 1px solid rgb(123, 118, 118);
+    margin: 0;
+    padding: 7px 30px;
+    border-radius: 20px;
+    background-color:antiquewhite;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.butonn:hover {
+    background-color: rgb(226, 201, 169);
+}
+
+.butonn:active {
+    transform: scale(0.97);
+}
+
+.butonn.actif{
+    border: 2px solid #000;
+}
+
+main{
+    height:calc(100vh-60px);
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+section{
+    height: calc(100vh - 60px);
+    scroll-snap-align: start;
+
+}
+
+.grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 20px;
+    height: 100%;
+    padding: 20px;
+}
+
+.case {
+    border: 2px dashed rgba(0, 0, 0, 0.25);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.case-titre {
+    border: 2px solid rgb(123, 118, 118);
+    background-color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #333333;
+}
+
+.btn-plus {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 1px solid rgb(123, 118, 118);
+    background-color: #ffffff;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.btn-plus:hover {
+    transform: scale(1.1);
+    background-color: antiquewhite;
+}
+
+/* --- Bloc de note ouvert --- */
+
+.case.remplie {
+    border: 2px solid rgb(123, 118, 118);
+    background-color: #ffffff;
+    flex-direction: column;
+    padding: 15px;
+    gap: 10px;
+}
+
+.zone-texte {
+    width: 100%;
+    height: 100%;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 1rem;
+    background: transparent;
+}
+
+.actions-note {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+}
+
+.btn-save, .btn-suppr {
+    padding: 6px 14px;
+    border-radius: 15px;
+    border: 1px solid rgb(123, 118, 118);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-save {
+    background-color: antiquewhite;
+}
+
+.btn-suppr {
+    background-color: #fee2e2;
+}
