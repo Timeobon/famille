@@ -1,3 +1,7 @@
+const SUPABASE_URL = "https://zmjprgmfrejuancxeylh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_9fx8RHFwjAD-D3hNSuw-6Q_UQKcLi-x";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 // 1. Navigation entre PAPA, MAMAN, TITI, CECE
 const boutons = document.querySelectorAll(".butonn"); // Récupère les 4 boutons
 const sections = document.querySelectorAll("section"); // Récupère les 4 pages
